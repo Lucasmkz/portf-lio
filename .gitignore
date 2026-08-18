@@ -1,0 +1,19 @@
+# Sistema operacional
+Thumbs.db
+desktop.ini
+ehthumbs.db
+.DS_Store
+
+# Editores e ferramentas
+.vscode/
+.idea/
+.claude/settings.local.json
+*.swp
+*~
+
+# Arquivos temporários e rascunhos
+*.tmp
+*.bak
+*.log
+rascunho/
+temp/

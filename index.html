@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Markovicz Costa — Portfólio</title>
+<meta name="description" content="Portfólio de Lucas Markovicz Costa, estudante de Sistemas de Informação na Universidade Positivo. Pesquisa, engenharia de requisitos e design de interface — projeto VEXO.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS  —  paleta inspirada na identidade do VEXO
+   ============================================================ */
+:root {
+  --bg:        #f7f9fc;
+  --bg-soft:   #eef2f9;
+  --surface:   #ffffff;
+  --text:      #0a2540;   /* navy 900 */
+  --text-2:    #334155;
+  --muted:     #64748b;   /* slate 500 */
+  --border:    #e2e8f0;
+  --accent:    #2563eb;   /* brand 500 */
+  --accent-2:  #1d4ed8;
+  --accent-sw: #ffffff;
+  --accent-dim:rgba(37,99,235,.09);
+  --ok:        #16a34a;
+  --shadow:    0 2px 8px rgba(10,37,64,.05), 0 8px 24px rgba(10,37,64,.06);
+  --shadow-lg: 0 4px 12px rgba(10,37,64,.07), 0 24px 56px rgba(10,37,64,.13);
+  --grad:      linear-gradient(135deg, #0a2540 0%, #1e40af 100%);
+
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --radius: 16px;
+  --maxw: 1120px;
+}
+
+/* tema escuro automático */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #070c15;
+    --bg-soft:   #0d1524;
+    --surface:   #101a2c;
+    --text:      #eef4ff;
+    --text-2:    #c3d2e8;
+    --muted:     #8ba0bd;
+    --border:    #1e2c44;
+    --accent:    #60a5fa;
+    --accent-2:  #93c5fd;
+    --accent-sw: #06101f;
+    --accent-dim:rgba(96,165,250,.13);
+    --ok:        #4ade80;
+    --shadow:    0 2px 8px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.4);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,.5), 0 24px 56px rgba(0,0,0,.55);
+    --grad:      linear-gradient(135deg, #0a1c33 0%, #1e3a8a 100%);
+  }
+}
+/* tema escuro forçado pelo botão */
+:root[data-theme="dark"] {
+  --bg:        #070c15;
+  --bg-soft:   #0d1524;
+  --surface:   #101a2c;
+  --text:      #eef4ff;
+  --text-2:    #c3d2e8;
+  --muted:     #8ba0bd;
+  --border:    #1e2c44;
+  --accent:    #60a5fa;
+  --accent-2:  #93c5fd;
+  --accent-sw: #06101f;
+  --accent-dim:rgba(96,165,250,.13);
+  --ok:        #4ade80;
+  --shadow:    0 2px 8px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.4);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,.5), 0 24px 56px rgba(0,0,0,.55);
+  --grad:      linear-gradient(135deg, #0a1c33 0%, #1e3a8a 100%);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s ease, color .3s ease;
+}
+img { max-width: 100%; display: block; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.18; letter-spacing: -.022em; }
+
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 24px; }
+.skip {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  background: var(--accent); color: var(--accent-sw);
+  padding: 10px 16px; border-radius: 0 0 8px 0; font-weight: 700;
+}
+.skip:focus { left: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* wordmark VEXO — Inter Black com letterspacing, como no design system */
+.wordmark { font-weight: 900; letter-spacing: .18em; }
+.wordmark .o { color: var(--accent); }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s ease;
+}
+.nav.scrolled { border-bottom-color: var(--border); }
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: -.01em;
+}
+.brand .mark {
+  width: 30px; height: 30px; flex: none; border-radius: 9px;
+  background: var(--grad); color: #fff;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 900; letter-spacing: -.02em;
+}
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a {
+  text-decoration: none; font-size: 14.5px; font-weight: 500; color: var(--muted);
+  padding: 7px 12px; border-radius: 9px;
+  transition: color .2s ease, background-color .2s ease;
+}
+.nav-links a:hover { color: var(--text); background: var(--bg-soft); }
+.nav-links a.active { color: var(--accent); background: var(--accent-dim); }
+@media (max-width: 780px) { .nav-links a { display: none; } }
+
+.theme-btn {
+  width: 38px; height: 38px; flex: none; margin-left: 6px;
+  display: grid; place-items: center;
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.theme-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+.theme-btn svg { width: 17px; height: 17px; }
+.theme-btn .moon { display: none; }
+:root[data-theme="dark"] .theme-btn .moon { display: block; }
+:root[data-theme="dark"] .theme-btn .sun  { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-btn .moon { display: block; }
+  :root:not([data-theme="light"]) .theme-btn .sun  { display: none; }
+}
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 600; text-decoration: none;
+  padding: 12px 22px; border-radius: 11px; border: 1px solid transparent;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn-primary { background: var(--accent); color: var(--accent-sw); box-shadow: var(--shadow); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); background: var(--accent-2); }
+.btn-ghost { border-color: var(--border); color: var(--text); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.btn-sm { font-size: 14px; padding: 9px 16px; border-radius: 9px; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero { padding: clamp(52px, 10vw, 104px) 0 clamp(44px, 7vw, 76px); }
+.pill {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 13px; font-weight: 600; color: var(--accent);
+  background: var(--accent-dim); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  padding: 6px 14px; border-radius: 999px; margin-bottom: 26px;
+}
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.85); } }
+
+.hero h1 { font-size: clamp(36px, 6.8vw, 62px); font-weight: 800; margin-bottom: 22px; }
+.hero h1 .grad {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+:root[data-theme="dark"] .hero h1 .grad { background: linear-gradient(135deg, #60a5fa 0%, #c7b5ff 100%); -webkit-background-clip: text; background-clip: text; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero h1 .grad { background: linear-gradient(135deg, #60a5fa 0%, #c7b5ff 100%); -webkit-background-clip: text; background-clip: text; }
+}
+.hero .lead { font-size: clamp(17px, 2.1vw, 19.5px); color: var(--muted); max-width: 62ch; margin: 0 0 34px; }
+.hero .lead strong { color: var(--text-2); font-weight: 600; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ============================================================
+   SEÇÕES
+   ============================================================ */
+section { padding: clamp(50px, 7.5vw, 88px) 0; }
+.sec-head { margin-bottom: 42px; max-width: 62ch; }
+.sec-label {
+  font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); display: block; margin-bottom: 12px;
+}
+.sec-head h2 { font-size: clamp(27px, 4.2vw, 39px); font-weight: 800; }
+.sec-head p { color: var(--muted); margin: 14px 0 0; }
+
+/* ---------- SOBRE ---------- */
+.about-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 48px; align-items: start; }
+@media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 34px; } }
+.about-text p { color: var(--muted); margin: 0 0 16px; }
+.about-text p strong { color: var(--text); font-weight: 600; }
+.facts { display: grid; gap: 10px; margin: 0; }
+.fact { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+.fact dt { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.fact dd { margin: 0; font-weight: 600; font-size: 15.5px; }
+
+/* ============================================================
+   PROJETO EM DESTAQUE — VEXO
+   ============================================================ */
+.feature {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 22px; overflow: hidden; box-shadow: var(--shadow);
+}
+.feature-head { background: var(--grad); color: #fff; padding: clamp(30px, 5vw, 46px); position: relative; overflow: hidden; }
+.feature-head::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(96,165,250,.20) 0%, transparent 42%),
+    radial-gradient(circle at 8% 88%, rgba(96,165,250,.10) 0%, transparent 42%);
+}
+.feature-head > * { position: relative; }
+.feature-eyebrow {
+  font-size: 11.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+  color: #bfdbfe; margin-bottom: 14px;
+}
+.feature-head .logo { font-size: clamp(38px, 7vw, 60px); line-height: 1; margin-bottom: 10px; }
+.feature-head .logo .o { color: #60a5fa; }
+.feature-head .slogan {
+  font-size: clamp(13px, 2vw, 16px); font-weight: 700; letter-spacing: .26em;
+  text-transform: uppercase; color: #bfdbfe; margin-bottom: 22px;
+}
+.feature-head .desc { color: #dbeafe; max-width: 66ch; font-size: 16px; margin: 0; }
+.role-chip {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+  color: #fff; padding: 7px 15px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 600;
+}
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.stat { padding: 22px 20px; text-align: center; border-right: 1px solid var(--border); }
+.stat:last-child { border-right: none; }
+@media (max-width: 760px) {
+  .stat:nth-child(2n) { border-right: none; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+}
+.stat b { display: block; font-size: clamp(24px, 3.6vw, 32px); font-weight: 800; color: var(--accent); letter-spacing: -.03em; }
+.stat span { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+
+.feature-body { padding: clamp(26px, 4.6vw, 40px); }
+.block + .block { margin-top: 34px; padding-top: 34px; border-top: 1px solid var(--border); }
+.block h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+.block > p { color: var(--muted); margin: 0 0 20px; max-width: 68ch; }
+
+/* dados da pesquisa */
+.research { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 700px) { .research { grid-template-columns: 1fr; } }
+.res {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 20px;
+}
+.res b { display: block; font-size: 27px; font-weight: 800; color: var(--accent); line-height: 1.1; margin-bottom: 5px; }
+.res span { font-size: 14px; color: var(--muted); }
+
+/* as duas disciplinas */
+.cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+@media (max-width: 800px) { .cases { grid-template-columns: 1fr; } }
+.case {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px;
+}
+.case-tag {
+  display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent); background: var(--accent-dim);
+  padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
+}
+.case h4 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.case p { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
+.case ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.case li { font-size: 14px; color: var(--text-2); display: flex; gap: 10px; align-items: baseline; }
+.case li::before {
+  content: ""; width: 5px; height: 5px; flex: none; border-radius: 50%;
+  background: var(--accent); transform: translateY(-2px);
+}
+
+/* lista de entregas em chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-size: 13px; font-weight: 500; color: var(--text-2);
+  background: var(--bg-soft); border: 1px solid var(--border);
+  padding: 6px 12px; border-radius: 8px;
+}
+.feature-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--border); }
+
+/* ============================================================
+   OUTROS PROJETOS
+   ============================================================ */
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+@media (max-width: 760px) { .projects { grid-template-columns: 1fr; } }
+.card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 26px; overflow: hidden;
+  text-decoration: none;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 38%, var(--border)); }
+.card:hover::before { transform: scaleX(1); }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.card-num { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: .06em; }
+.card-kind {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+}
+.card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 15px; margin: 0 0 20px; flex: 1; }
+.card .chips { margin-bottom: 0; }
+
+/* ============================================================
+   HABILIDADES
+   ============================================================ */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(236px, 1fr)); gap: 18px; }
+.skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.skill-group h3 { font-size: 16px; font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+.skill-group h3 .ic {
+  width: 30px; height: 30px; flex: none; border-radius: 9px;
+  background: var(--accent-dim); color: var(--accent);
+  display: grid; place-items: center; font-size: 14px; font-weight: 800;
+}
+.skill-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.skill-group li { color: var(--muted); font-size: 14.5px; display: flex; gap: 10px; align-items: baseline; }
+.skill-group li::before {
+  content: ""; width: 5px; height: 5px; flex: none; border-radius: 50%;
+  background: var(--accent); opacity: .6; transform: translateY(-2px);
+}
+
+/* ============================================================
+   CONTATO
+   ============================================================ */
+.contact-box {
+  background: var(--grad); color: #fff;
+  border-radius: 22px; padding: clamp(34px, 6vw, 60px); text-align: center;
+  position: relative; overflow: hidden;
+}
+.contact-box::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 78% 22%, rgba(96,165,250,.22) 0%, transparent 45%);
+}
+.contact-box > * { position: relative; }
+.contact-box h2 { font-size: clamp(26px, 4.2vw, 37px); font-weight: 800; margin-bottom: 14px; }
+.contact-box p { color: #dbeafe; max-width: 48ch; margin: 0 auto 30px; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.contact-links .btn-primary { background: #fff; color: #0a2540; }
+.contact-links .btn-primary:hover { background: #dbeafe; }
+.contact-links .btn-ghost { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28); color: #fff; }
+.contact-links .btn-ghost:hover { background: rgba(255,255,255,.16); border-color: #fff; color: #fff; }
+
+/* ============================================================
+   RODAPÉ
+   ============================================================ */
+footer { border-top: 1px solid var(--border); padding: 30px 0; }
+.foot-in { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--muted); }
+.foot-in a { text-decoration: none; color: inherit; }
+.foot-in a:hover { color: var(--accent); }
+
+/* ============================================================
+   ANIMAÇÃO
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="mark">LM</span>Lucas Markovicz</a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#vexo">VEXO</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="pill reveal"><span class="dot"></span>Aberto a estágio e projetos</span>
+    <h1 class="reveal">
+      Lucas Markovicz Costa<br>
+      <span class="grad">Pesquisa, requisitos e interface.</span>
+    </h1>
+    <p class="lead reveal">
+      Estudante de <strong>Sistemas de Informação</strong> na Universidade Positivo.
+      Trabalho na etapa em que a ideia vira especificação: pesquisa com usuários reais,
+      levantamento de requisitos, modelagem de processos e o desenho das telas que
+      materializam tudo isso.
+    </p>
+    <div class="cta-row reveal">
+      <a class="btn btn-primary" href="#vexo">
+        Ver o projeto VEXO
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <!-- EDITE: seu e-mail -->
+      <a class="btn btn-ghost" href="mailto:seu.email@exemplo.com">Entrar em contato</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SOBRE ============================ -->
+<section id="sobre">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-label">Sobre</span>
+      <h2>Quem está por trás dos projetos</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          Estudo <strong>Sistemas de Informação na Universidade Positivo</strong>, em Curitiba.
+          Ao longo do semestre participei do desenvolvimento do <strong>VEXO</strong>, um marketplace
+          de fretes sob demanda, atuando em <strong>Pesquisa &amp; Requisitos</strong> dentro de uma
+          equipe de seis pessoas.
+        </p>
+        <p>
+          Foi ali que a graduação deixou de ser teoria: conduzimos <strong>pesquisa qualitativa com
+          10 usuários reais</strong>, transformamos as dores levantadas em requisitos rastreáveis,
+          modelamos o processo em BPMN, especificamos casos de uso e chegamos a um protótipo
+          navegável de alta fidelidade no Figma.
+        </p>
+        <p>
+          O que mais me interessa é justamente essa <strong>rastreabilidade</strong> — conseguir
+          apontar qual dado da pesquisa originou determinado requisito, e qual requisito justifica
+          determinada decisão na tela. Quando essa linha se mantém, o produto para de ser opinião
+          e passa a ser argumento.
+        </p>
+      </div>
+
+      <dl class="facts reveal">
+        <div class="fact">
+          <dt>Formação</dt>
+          <dd>Sistemas de Informação — 2º período</dd>
+        </div>
+        <div class="fact">
+          <dt>Instituição</dt>
+          <dd>Universidade Positivo · Curitiba, PR</dd>
+        </div>
+        <div class="fact">
+          <dt>Atuação no VEXO</dt>
+          <dd>Pesquisa &amp; Requisitos</dd>
+        </div>
+        <div class="fact">
+          <dt>Buscando</dt>
+          <dd>Estágio em análise de requisitos, produto ou UX</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROJETO EM DESTAQUE: VEXO ==================== -->
+<section id="vexo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-label">Projeto em destaque</span>
+      <h2>VEXO — do problema real ao protótipo navegável</h2>
+      <p>
+        Projeto conduzido em equipe ao longo de duas disciplinas complementares:
+        <em>Interface e Jornada do Usuário</em> e <em>Prototipagem de Sistemas Computacionais</em>.
+      </p>
+    </div>
+
+    <article class="feature reveal">
+
+      <!-- ---------- capa ---------- -->
+      <header class="feature-head">
+        <div class="feature-eyebrow">Universidade Positivo · 2026</div>
+        <div class="logo wordmark">VEX<span class="o">O</span></div>
+        <div class="slogan">Confiança em Movimento</div>
+        <p class="desc">
+          Marketplace de fretes sob demanda que conecta clientes a motoristas autônomos
+          verificados — com preço transparente antes da confirmação, rastreamento em tempo
+          real por GPS, contrato digital automático e avaliações mútuas ao final de cada frete.
+        </p>
+        <span class="role-chip">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          Meu papel: Pesquisa &amp; Requisitos
+        </span>
+      </header>
+
+      <!-- ---------- números ---------- -->
+      <div class="stats">
+        <div class="stat"><b>10</b><span>usuários entrevistados</span></div>
+        <div class="stat"><b>30</b><span>requisitos funcionais</span></div>
+        <div class="stat"><b>14</b><span>telas em alta fidelidade</span></div>
+        <div class="stat"><b>6</b><span>pessoas na equipe</span></div>
+      </div>
+
+      <div class="feature-body">
+
+        <!-- ---------- problema ---------- -->
+        <div class="block">
+          <h3>O problema</h3>
+          <p>
+            O mercado de fretes no Brasil é dominado pela informalidade: a contratação acontece
+            por indicação em grupos de WhatsApp, sem transparência de preço, sem rastreamento e
+            sem qualquer formalização contratual. A pesquisa qualitativa que conduzimos com
+            10 usuários reais, em março de 2026, dimensionou isso:
+          </p>
+          <div class="research">
+            <div class="res"><b>50%</b><span>contratavam frete por indicação informal</span></div>
+            <div class="res"><b>80%</b><span>relatavam falta de rastreamento em tempo real</span></div>
+            <div class="res"><b>70%</b><span>desconfiavam da confiabilidade do motorista</span></div>
+          </div>
+        </div>
+
+        <!-- ---------- as duas frentes ---------- -->
+        <div class="block">
+          <h3>Duas frentes, um mesmo produto</h3>
+          <p>
+            O VEXO foi desenvolvido em paralelo nas duas disciplinas, o que permitiu levar
+            o mesmo produto da engenharia de requisitos até o protótipo navegável.
+          </p>
+          <div class="cases">
+
+            <div class="case">
+              <span class="case-tag">Prototipagem de Sistemas Computacionais</span>
+              <h4>Engenharia de requisitos e modelagem</h4>
+              <p>Documento ABNT em três fases de refinamento, consolidando toda a especificação do sistema.</p>
+              <ul>
+                <li>30 requisitos funcionais e 8 não funcionais, especificados no formato Sommerville</li>
+                <li>30 histórias de usuário com critérios de aceite</li>
+                <li>Modelagem BPMN com raias para Cliente, Sistema, Motorista e Administrador</li>
+                <li>30 casos de uso em UML, com pré e pós-condições</li>
+                <li>Diagrama de Fluxo de Dados (DFD) nível 1 por ator</li>
+                <li>Business Model Canvas com análise dos nove blocos</li>
+                <li>Matriz de responsabilidades por ator</li>
+              </ul>
+            </div>
+
+            <div class="case">
+              <span class="case-tag">Interface e Jornada do Usuário</span>
+              <h4>Pesquisa, jornada e design de interface</h4>
+              <p>Da entrevista com usuários ao protótipo de alta fidelidade com fluxos programados.</p>
+              <ul>
+                <li>3 personas construídas a partir da pesquisa: Maria Aparecida, Carlos Eduardo e Rafael</li>
+                <li>Mapa de empatia e mapa da jornada com pontos de atrito</li>
+                <li>Sitemap com 7 módulos de navegação</li>
+                <li>Wireframes de baixa, média e alta fidelidade</li>
+                <li>Design system: paleta, escala tipográfica em Inter e componentes</li>
+                <li>Protótipo navegável no Figma com 14 telas conectadas</li>
+                <li>Avaliação heurística com Nielsen (10 heurísticas) e Norman (6 princípios)</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ---------- decisões ---------- -->
+        <div class="block">
+          <h3>Decisões que vieram direto da pesquisa</h3>
+          <p>
+            Cada escolha de produto foi ancorada em um dado levantado — e não em preferência da equipe.
+          </p>
+          <div class="cases">
+            <div class="case">
+              <h4>Mobile-only, não mobile-first</h4>
+              <p style="margin:0">
+                70% dos usuários acessam pelo celular, o serviço é consumido em mobilidade e
+                cinco requisitos dependem de hardware móvel (GPS, push, câmera, touch, QR Code Pix).
+                Descartamos a versão desktop com justificativa, em vez de adiá-la.
+              </p>
+            </div>
+            <div class="case">
+              <h4>Solicitação em no máximo 4 etapas</h4>
+              <p style="margin:0">
+                A persona Maria Aparecida (55 anos, baixa familiaridade digital) representa
+                60% do público. Facilidade de aprendizado virou o fator de usabilidade
+                nº 1 — acima de eficiência — e limitou o fluxo a quatro passos numerados.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- artefatos ---------- -->
+        <div class="block">
+          <h3>Artefatos produzidos</h3>
+          <div class="chips">
+            <span class="chip">Pesquisa qualitativa</span>
+            <span class="chip">Personas</span>
+            <span class="chip">Mapa de empatia</span>
+            <span class="chip">Jornada do usuário</span>
+            <span class="chip">Requisitos funcionais e não funcionais</span>
+            <span class="chip">Histórias de usuário</span>
+            <span class="chip">BPMN</span>
+            <span class="chip">Casos de uso UML</span>
+            <span class="chip">DFD nível 1</span>
+            <span class="chip">Business Model Canvas</span>
+            <span class="chip">Sitemap</span>
+            <span class="chip">Wireframes</span>
+            <span class="chip">Design system</span>
+            <span class="chip">Protótipo Figma</span>
+            <span class="chip">Avaliação heurística</span>
+            <span class="chip">Documentação ABNT</span>
+          </div>
+        </div>
+
+        <!-- ---------- links ---------- -->
+        <div class="feature-links">
+          <a class="btn btn-primary btn-sm" href="https://www.figma.com/proto/bLbZSOqiDqZxzK5Bm23Wim/VEXO" target="_blank" rel="noopener">
+            Protótipo navegável
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-sm" href="https://www.figma.com/design/bLbZSOqiDqZxzK5Bm23Wim/VEXO" target="_blank" rel="noopener">
+            Projeto no Figma
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-sm" href="https://drive.google.com/drive/folders/1LR4ae_oHvidcsAeokTKFTzEBat0LCYO8" target="_blank" rel="noopener">
+            Documentação completa
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================ OUTROS PROJETOS ============================ -->
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-label">Outros projetos</span>
+      <h2>Trabalhos em andamento</h2>
+      <p>Projetos das demais disciplinas e estudos por conta própria.</p>
+    </div>
+
+    <div class="projects">
+
+      <!-- PROJETO: ENGENHARIA DE PROMPT
+           EDITE: nome do Gem, o que ele faz, e coloque o link real no href -->
+      <a class="card reveal" href="#">
+        <div class="card-top">
+          <span class="card-num">01</span>
+          <span class="card-kind">Engenharia de Prompt</span>
+        </div>
+        <h3>Gem personalizado no Google Gemini</h3>
+        <p>
+          Assistente construído com instruções estruturadas para resolver uma tarefa
+          específica, com definição de papel, formato de saída e restrições — testado
+          em versões sucessivas até estabilizar a qualidade das respostas.
+        </p>
+        <div class="chips">
+          <span class="chip">Google Gemini</span>
+          <span class="chip">Engenharia de prompt</span>
+          <span class="chip">Instruções estruturadas</span>
+        </div>
+      </a>
+
+      <!-- PROJETO: PROGRAMAÇÃO
+           EDITE: descreva os exercícios/programas e aponte o link (GitHub, Drive) -->
+      <a class="card reveal" href="#">
+        <div class="card-top">
+          <span class="card-num">02</span>
+          <span class="card-kind">Programação</span>
+        </div>
+        <h3>Lógica de programação e algoritmos</h3>
+        <p>
+          Exercícios e programas da disciplina de Programação de Computadores:
+          estruturas de decisão e repetição, vetores, funções e organização do
+          código em módulos legíveis.
+        </p>
+        <div class="chips">
+          <span class="chip">Lógica de programação</span>
+          <span class="chip">Algoritmos</span>
+          <span class="chip">Estruturas de dados</span>
+        </div>
+      </a>
+
+      <!-- Para adicionar outro projeto, copie um bloco <a class="card"> inteiro. -->
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================ HABILIDADES ============================ -->
+<section id="habilidades">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-label">Habilidades</span>
+      <h2>Ferramentas e conhecimentos</h2>
+      <p>O que já apliquei em projeto real e o que estou aprofundando agora.</p>
+    </div>
+
+    <div class="skills">
+      <div class="skill-group reveal">
+        <h3><span class="ic" aria-hidden="true">◈</span>Análise e Requisitos</h3>
+        <ul>
+          <li>Levantamento de requisitos</li>
+          <li>Especificação no formato Sommerville</li>
+          <li>Histórias de usuário e critérios de aceite</li>
+          <li>Casos de uso em UML</li>
+          <li>Matriz de responsabilidades</li>
+          <li>Documentação técnica em ABNT</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <h3><span class="ic" aria-hidden="true">⇄</span>Modelagem</h3>
+        <ul>
+          <li>BPMN (fluxos, raias e gateways)</li>
+          <li>Diagrama de Fluxo de Dados (DFD)</li>
+          <li>Diagrama de casos de uso</li>
+          <li>Business Model Canvas</li>
+          <li>Sitemap e arquitetura de informação</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <h3><span class="ic" aria-hidden="true">✎</span>Pesquisa e Design</h3>
+        <ul>
+          <li>Pesquisa qualitativa com usuários</li>
+          <li>Personas e mapa de empatia</li>
+          <li>Mapa da jornada do usuário</li>
+          <li>Figma e prototipagem navegável</li>
+          <li>Design system e componentes</li>
+          <li>Heurísticas de Nielsen e princípios de Norman</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <h3><span class="ic" aria-hidden="true">&lt;/&gt;</span>Tecnologia</h3>
+        <ul>
+          <li>Lógica de programação</li>
+          <li>HTML, CSS e JavaScript</li>
+          <li>Engenharia de prompt</li>
+          <li>Git e GitHub</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTATO ============================ -->
+<section id="contato">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <h2>Vamos conversar</h2>
+      <p>Aberto a oportunidades de estágio, projetos acadêmicos e colaborações. Respondo rápido.</p>
+      <div class="contact-links">
+        <!-- EDITE: seus links reais -->
+        <a class="btn btn-primary" href="mailto:seu.email@exemplo.com">seu.email@exemplo.com</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/seu-usuario" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/seu-usuario" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ RODAPÉ ============================ -->
+<footer>
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> Lucas Markovicz Costa · Universidade Positivo</span>
+    <a href="#top">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<script>
+/* ---------- TEMA: lembra a escolha, respeita o sistema por padrão ---------- */
+(function () {
+  var root = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('tema'); } catch (e) {}
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+
+  function atual() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var novo = atual() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', novo);
+    try { localStorage.setItem('tema', novo); } catch (e) {}
+  });
+})();
+
+/* ---------- REVELAR AO ROLAR ---------- */
+(function () {
+  var alvos = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(alvos, function (el) { el.classList.add('in'); });
+    return;
+  }
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e, i) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      setTimeout(function () { el.classList.add('in'); }, i * 70);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  Array.prototype.forEach.call(alvos, function (el) { obs.observe(el); });
+})();
+
+/* ---------- BORDA DA NAV + LINK ATIVO ---------- */
+(function () {
+  var nav = document.getElementById('nav');
+  var secoes = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var links = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.nav-links a[href^="#"]'), function (a) {
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+
+  function atualiza() {
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+    var pos = window.scrollY + 130, ativo = null;
+    secoes.forEach(function (s) { if (s.offsetTop <= pos) ativo = s.id; });
+    for (var id in links) links[id].classList.toggle('active', id === ativo);
+  }
+  window.addEventListener('scroll', atualiza, { passive: true });
+  window.addEventListener('resize', atualiza);
+  atualiza();
+})();
+
+/* ---------- ANO NO RODAPÉ ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
