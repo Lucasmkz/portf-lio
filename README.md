@@ -3,11 +3,11 @@
 Portfólio pessoal em página única, sem dependências e sem etapa de build.
 Estudante de Sistemas de Informação na Universidade Positivo.
 
-**Site:** `site.html` — basta abrir no navegador.
+**Site:** `index.html` — basta abrir no navegador.
 
 ## Estrutura
 
-Tudo vive em um único arquivo, [`site.html`](site.html):
+Tudo vive em um único arquivo, [`index.html`](index.html):
 
 | Parte | Onde fica |
 |---|---|
@@ -56,6 +56,5 @@ Marcadas no HTML com o comentário `EDITE:` — busque por esse texto no arquivo
 ## Ideias para depois
 
 - [ ] Capturas de tela das telas do VEXO nos cards (hoje o projeto é só texto)
-- [ ] Publicar via GitHub Pages
 - [ ] Separar CSS e JS em arquivos próprios caso o site cresça
 - [ ] Versão em inglês
